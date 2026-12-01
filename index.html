@@ -29,29 +29,37 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Saira:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <style>
+      /* Site palette sampled from the animated GIF logo
+         (assets/nova-logo-animated.gif): near-black navy ground
+         (#000a24 / #001030, the GIF's dominant dark blues), electric
+         azure wireframe (#1080e8 deep, #38b8f0 main glow) and
+         ice-cyan highlights (#70e0f8 / #b8f8f8). Every theme colour
+         on the page draws from that one blue family, and the framed
+         surfaces breathe with the same slow glow pulse the Nova
+         avatar has inside the GIF (see logo-breathe below) */
       :root{
-        --avatar-bg:#080e1c;
-        --bg:#050d1a;
-        --bg-2:#081426;
-        --panel:#0a1a2e;
-        --panel-2:#0d2138;
-        --line:#1c3d5c;
-        --line-soft:#14304b;
-        --ink:#e9f3fb;
-        --body:#c3d7e8;
-        --muted:#8fb0c9;
-        --albiar:#1496ba;
-        --accent:#3ed6f7;
-        --neon:#3ed6f7;
-        --neon-dim:rgba(62,214,247,.45);
-        --neon-faint:rgba(62,214,247,.18);
-        --neon-tint:rgba(62,214,247,.08);
-        --accent-ink:#04222e;
-        --good:#3ddc97;
-        --tab-green:#39ff8e;
-        --tab-green-dim:rgba(57,255,142,.5);
-        --tab-green-faint:rgba(57,255,142,.22);
-        --tab-green-tint:rgba(57,255,142,.12);
+        --avatar-bg:#000818;
+        --bg:#000a24;
+        --bg-2:#001030;
+        --panel:#001638;
+        --panel-2:#001c44;
+        --line:#003060;
+        --line-soft:#002050;
+        --ink:#eafcff;
+        --body:#bcdcf2;
+        --muted:#82aed4;
+        --albiar:#1080e8;
+        --accent:#38b8f0;
+        --neon:#38b8f0;
+        --neon-dim:rgba(56,184,240,.45);
+        --neon-faint:rgba(56,184,240,.18);
+        --neon-tint:rgba(56,184,240,.08);
+        --accent-ink:#001830;
+        --good:#40c8e8;
+        --tab-green:#70e0f8;
+        --tab-green-dim:rgba(112,224,248,.5);
+        --tab-green-faint:rgba(112,224,248,.22);
+        --tab-green-tint:rgba(112,224,248,.12);
         --discord:#5865f2;
         --discord-dark:#4752c4;
         --discord-panel:#2b2d31;
@@ -59,7 +67,13 @@
         --radius:10px;
       }
       *{ box-sizing:border-box; }
-      html{ scroll-behavior:smooth; }
+      html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+      /* Responsive foundation: nothing may push the page sideways at
+         any width, media always scales down to its container, and
+         long words / URLs wrap instead of overflowing */
+      html, body{ overflow-x:clip; }
+      img, svg, video, canvas{ max-width:100%; }
+      img, video{ height:auto; }
       body{
         margin:0;
         /* THE one background for the whole page,
@@ -103,41 +117,44 @@
            back into the next with no visible seam or misalignment,
            however large the header, or the page, grows */
         background-color:var(--bg);
-        background-image:linear-gradient(180deg, rgba(5,13,26,.97) 0%, rgba(5,13,26,.78) 12%, rgba(5,13,26,.84) 50%, rgba(5,13,26,.78) 88%, rgba(5,13,26,.97) 100%), url("assets/nova-logo-bg.webp");
+        background-image:linear-gradient(180deg, rgba(0,10,36,.97) 0%, rgba(0,10,36,.78) 12%, rgba(0,10,36,.84) 50%, rgba(0,10,36,.78) 88%, rgba(0,10,36,.97) 100%), url("assets/nova-logo-bg.webp");
         background-size:max(100vw, 150vh) calc(max(100vw, 150vh) * 2 / 3), max(100vw, 150vh) calc(max(100vw, 150vh) * 2 / 3);
         background-position:center top, center top;
         background-repeat:repeat-y, repeat-y;
         background-attachment:scroll, scroll;
         color:var(--body);
         font-family:"Saira", system-ui, sans-serif;
-        font-size:17px;
+        font-size:clamp(15.5px, 1.4vw + 11px, 17px);
         line-height:1.55;
+        overflow-wrap:break-word;
       }
       h1,h2,h3,.wordmark{ font-family:"Rajdhani", sans-serif; color:var(--ink); margin:0; }
       a{ color:var(--accent); }
       button{ font-family:inherit; cursor:pointer; }
       button, [role="button"], select, summary, input:not([type="checkbox"],[type="radio"]){ min-height:2.25rem; }
-      .wrap{ max-width:1240px; margin:0 auto; padding:0 24px; }
+      .wrap{ width:100%; max-width:1240px; margin:0 auto; padding:0 clamp(14px, 4vw, 24px); }
       .mono{ font-family:"IBM Plex Mono", monospace; }
       .btn{
         display:inline-flex; align-items:center; justify-content:center; gap:9px;
         min-height:46px; padding:10px 22px; border-radius:8px;
         font-family:"Rajdhani", sans-serif; font-weight:600; font-size:1.05rem; letter-spacing:.06em;
         text-decoration:none; border:1px solid transparent; transition:background .15s, border-color .15s;
+        max-width:100%; text-align:center;
       }
       .btn-primary{ background:var(--accent); color:var(--accent-ink); }
-      .btn-primary:hover{ background:#6fe3fa; }
-      .btn-ghost{ background:rgba(8,20,38,.55); color:var(--ink); border-color:var(--line); }
+      .btn-primary:hover{ background:#70e0f8; }
+      .btn-ghost{ background:rgba(0,16,48,.55); color:var(--ink); border-color:var(--line); }
       .btn-ghost:hover{ border-color:var(--accent); color:var(--accent); }
-      /* Red button, the Breakdown Chart PDF button on the Download tab */
-      .btn-red{ background:#c81e1e; color:#fff; border-color:#7f1d1d; }
-      .btn-red:hover{ background:#dc2626; color:#fff; border-color:#991b1b; }
-      /* Second red, a deeper burgundy shade for the What It Does &
+      /* Blue button, the Breakdown Chart PDF button on the Download tab,
+         in the logo GIF's deep electric blue (#0060d0) */
+      .btn-red{ background:#0060d0; color:#fff; border-color:#003880; }
+      .btn-red:hover{ background:#1080e8; color:#fff; border-color:#0050b0; }
+      /* Second blue, a deeper navy shade for the What It Does &
          How It Works PDF button, so the two PDF buttons sitting side
-         by side in the downloads box read as a red pair but stay
+         by side in the downloads box read as a blue pair but stay
          easy to tell apart */
-      .btn-red-alt{ background:#8e1f38; color:#fff; border-color:#5f1220; }
-      .btn-red-alt:hover{ background:#a92644; color:#fff; border-color:#70172a; }
+      .btn-red-alt{ background:#003880; color:#fff; border-color:#001c44; }
+      .btn-red-alt:hover{ background:#0050b0; color:#fff; border-color:#002050; }
 
       /* ---------- Top layout, Nova left, dashboard right ---------- */
       /* Landscape / wide: Nova + avatar sit in a left-aligned column and
@@ -146,9 +163,9 @@
          dashboard window stacks directly under the Nova avatar, with the
          pop-up window buttons below the avatar in that same left column. */
       .top-layout{
-        display:grid; grid-template-columns:360px minmax(0,1fr);
-        gap:26px; align-items:start;
-        max-width:1400px; margin:0 auto; padding:26px 24px 56px;
+        display:grid; grid-template-columns:minmax(260px, 360px) minmax(0,1fr);
+        gap:clamp(16px, 2.5vw, 26px); align-items:start;
+        width:100%; max-width:1400px; margin:0 auto; padding:clamp(16px, 3vw, 26px) clamp(12px, 3vw, 24px) clamp(36px, 5vw, 56px);
         /* No background of its own: the avatar and the dashboard window
            sit straight on the body's single page background */
         background:transparent;
@@ -172,15 +189,14 @@
         font-size:.72rem; letter-spacing:.14em; color:var(--muted);
         font-family:"Rajdhani", sans-serif; font-weight:600; padding:0 2px 2px;
       }
-      .hero-actions .win-btn{ margin-bottom:0; background:rgba(8,20,38,.72); }
+      .hero-actions .win-btn{ margin-bottom:0; background:rgba(0,16,48,.72); }
       /* Nova figure, centered, no frame, no circle: its edges fade out well
          inside the frame, so the artwork's own dark ground melts straight
          into the header's matching ground with no visible panel or seam.
          No z-index on this wrapper: a z-index here would make this
-         positioned element a stacking context, which isolates the
-         screen blend on .hero-logo-char below, so the blend would run
-         against transparent instead of the page wallpaper and the
-         black ground would survive as a hard-edged box */
+         positioned element a stacking context, which would isolate
+         the blends used by the header artwork below from the page
+         wallpaper they are meant to melt into */
       .figure-link{ position:relative; display:block; line-height:0; cursor:pointer; -webkit-tap-highlight-color:transparent; }
       .hero-figure{
         height:clamp(200px, 25vw, 265px); width:auto; display:block;
@@ -193,76 +209,109 @@
         -webkit-mask-image:radial-gradient(ellipse 76% 100% at 50% 46%, #000 45%, rgba(0,0,0,.5) 72%, rgba(0,0,0,0) 92%);
         mask-image:radial-gradient(ellipse 76% 100% at 50% 46%, #000 45%, rgba(0,0,0,.5) 72%, rgba(0,0,0,0) 92%);
       }
-      /* Site logo, the Nova figure over the NOVA name: the figure
-         is the AI-upscaled Nova avatar
-         (assets/nova-avatar-ai-black.webp, 1728×1264), the cyan
-         wireframe Nova on a solid black ground, screen-blended so
-         the black drops out and she stands straight on the page's
-         mesh-grid wallpaper with the glow baked into the artwork
-         itself. Underneath her, overlapping her lower edge a little,
-         sits the name piece kept from the loading-screen logo,
-         assets/nova-logo-name.png, NOVA in wireframe letters with
-         the slogan 'NODE • ORIENTED • VIRTUAL • ASSISTANT' below
-         it, served as its own image so the hover glow can light
-         the character without ever touching the name. Landscape-
-         shaped (1728×1264) over the portrait name strip, so at the
-         left column's width the stack stands a little taller than
-         the old emblem did, with no box or panel behind her */
+      /* Site logo, one animated GIF (assets/nova-logo-animated.gif,
+         480×480, 56 frames at 12.5 fps — 80 ms per frame, retimed
+         from the original 160 ms / 6.25 fps so the loop plays at
+         double speed — looping): the cyan wireframe Nova over the technical
+         wallpaper, the NOVA name in wireframe letters beneath her
+         and the slogan 'NEURAL • OPERATION • VIRTUAL • ASSISTANT'
+         under the name, all in a single square piece of artwork.
+         Her hair drifts subtly and the glow breathes inside the GIF
+         itself; it ends exactly where it starts, so the loop is
+         seamless. It sits in the left column as a framed plate with
+         the same thin neon edge and soft glow as the dashboard
+         window beside it */
       .hero-logo-stack{ display:block; width:100%; line-height:0; }
-      /* The Nova character piece, now the AI-upscaled Nova avatar
-         (assets/nova-avatar-ai-black.webp): the cyan wireframe figure
-         on a solid black ground. Screen blending drops that black
-         ground out entirely, so she sits straight on the page's
-         wallpaper exactly like the transparent artwork did, with her
-         own baked-in glow, no drop-shadow, because a shadow filter
-         would trace the rectangular frame of an opaque image instead
-         of her silhouette. The hover glow therefore pulses her
-         brightness rather than a shadow (see hero-breathe below).
-         This piece is still the ONLY part of the logo that carries
-         the glow: the breathing pulse on hover lives here alone */
-      .hero-logo-char{
-        display:block; width:100%; height:auto; border-radius:0;
-        border:none; background:transparent; box-shadow:none;
-        mix-blend-mode:screen;
-        filter:none;
+      /* The animated logo plate itself: it fills the left column's
+         width and keeps its square shape at every size. Its own
+         artwork carries the dark technical wallpaper, so there is
+         no blending and no mask: the thin neon border and the soft
+         outer glow frame it as one finished emblem, echoing the
+         dashboard window's outline next to it. The hover / tap glow
+         below swells this plate's brightness and shadow in the same
+         slow breathing pulse the footer Nova uses */
+      .hero-logo-anim{
+        display:block; width:100%; height:auto; border-radius:12px;
+        border:1.5px solid var(--neon);
+        background:#000a24;
+        box-shadow:0 0 0 1px rgba(56,184,240,.22), 0 0 26px rgba(56,184,240,.20), 0 24px 54px rgba(0,0,0,.55);
         transition:filter .35s ease;
+        /* The plate's own frame breathes continuously with the same
+           slow pulse as the avatar's glow inside the GIF */
+        animation:logo-breathe 5.2s ease-in-out infinite;
       }
-      /* The NOVA name + slogan piece, no glow filter, ever: not at
-         rest and not on hover, so the lettering stays exactly as
-         drawn while the character above it lights up */
-      .hero-logo-name{
-        display:block; width:100%; height:auto; border-radius:0;
-        border:none; background:transparent; box-shadow:none;
-        mix-blend-mode:normal; filter:none;
+      /* Reduced motion: a GIF cannot be paused by CSS, so the plate
+         swaps to a still of its first frame
+         (assets/nova-logo-still.webp) and stays frozen */
+      @media (prefers-reduced-motion: reduce){
+        .hero-logo-anim{ content:url("assets/nova-logo-still.webp"); }
       }
-      /* Hover / tap glow, the Nova character in the logo is NOT a
-         link and never scrolls the page: hovering her (or tapping
-         her, which pins the .glow-on class via the page script)
-         only swells her neon glow in the same slow breathing pulse
-         the footer Nova uses. The pulse is applied to the character
-         crop (.hero-logo-char) ONLY, the NOVA name and slogan crop
-         below her (.hero-logo-name) never glows. No anchor, no
-         navigation, no scroll jump, just the glow */
+      /* Hover / tap glow, the logo is NOT a link and never scrolls
+         the page: hovering it (or tapping it, which pins the
+         .glow-on class via the page script) only swells its neon
+         glow in the same slow breathing pulse the footer Nova uses,
+         on top of the gentle glow the GIF already animates on its
+         own. No anchor, no navigation, no scroll jump, just the
+         glow */
       @keyframes hero-breathe{
         0%, 100%{
           filter:brightness(1.06);
+          box-shadow:0 0 0 1px rgba(56,184,240,.22), 0 0 26px rgba(56,184,240,.22), 0 24px 54px rgba(0,0,0,.55);
         }
         50%{
-          filter:brightness(1.28);
+          filter:brightness(1.26);
+          box-shadow:0 0 0 1px rgba(56,184,240,.35), 0 0 46px rgba(56,184,240,.5), 0 24px 54px rgba(0,0,0,.55);
         }
       }
-      .figure-link:hover .hero-logo-char,
-      .figure-link:active .hero-logo-char,
-      .figure-link.glow-on .hero-logo-char{
+      .figure-link:hover .hero-logo-anim,
+      .figure-link:active .hero-logo-anim,
+      .figure-link.glow-on .hero-logo-anim{
         animation:hero-breathe 2.8s ease-in-out infinite;
       }
       @media (prefers-reduced-motion: reduce){
-        .figure-link:hover .hero-logo-char,
-        .figure-link:active .hero-logo-char,
-        .figure-link.glow-on .hero-logo-char{
+        .figure-link:hover .hero-logo-anim,
+        .figure-link:active .hero-logo-anim,
+        .figure-link.glow-on .hero-logo-anim{
           animation:none;
           filter:brightness(1.2);
         }
+      }
+      /* ---------- Breathing glow, matched to the GIF avatar ----------
+         Inside the logo GIF, Nova's wireframe glow never sits still:
+         it swells and settles in a slow pulse, drifting a touch
+         between deep azure and ice cyan as it goes. The site's framed
+         surfaces do the same, kept slight so text never moves or
+         loses contrast: the logo plate brightens and drifts hue a
+         few degrees, the dashboard window's neon shadow swells on a
+         slower, offset cycle, the panel headings' glow and the
+         footer wires pulse with it. Reduced motion stills all of it */
+      @keyframes logo-breathe{
+        0%, 100%{
+          filter:brightness(1) hue-rotate(-3deg);
+          box-shadow:0 0 0 1px rgba(56,184,240,.22), 0 0 26px rgba(56,184,240,.20), 0 24px 54px rgba(0,0,0,.55);
+        }
+        50%{
+          filter:brightness(1.1) hue-rotate(3deg);
+          box-shadow:0 0 0 1px rgba(56,184,240,.32), 0 0 40px rgba(56,184,240,.36), 0 24px 54px rgba(0,0,0,.55);
+        }
+      }
+      @keyframes mock-breathe{
+        0%, 100%{ box-shadow:0 0 0 1px rgba(56,184,240,.22), 0 0 26px rgba(56,184,240,.18), 0 30px 80px rgba(0,0,0,.55); }
+        50%{ box-shadow:0 0 0 1px rgba(56,184,240,.30), 0 0 42px rgba(56,184,240,.32), 0 30px 80px rgba(0,0,0,.55); }
+      }
+      .mock{ animation:mock-breathe 6.4s ease-in-out -2.2s infinite; }
+      @keyframes glow-text-breathe{
+        0%, 100%{ text-shadow:0 0 14px rgba(56,184,240,.22); }
+        50%{ text-shadow:0 0 18px rgba(56,184,240,.42); }
+      }
+      .mock-main h3, .mock-main h4{ animation:glow-text-breathe 5.2s ease-in-out -1.4s infinite; }
+      @keyframes wires-breathe{
+        0%, 100%{ opacity:.78; }
+        50%{ opacity:1; }
+      }
+      .foot-wires{ animation:wires-breathe 6.4s ease-in-out -3s infinite; }
+      @media (prefers-reduced-motion: reduce){
+        .hero-logo-anim, .mock, .mock-main h3, .mock-main h4, .foot-wires{ animation:none; }
       }
       .sr-only{
         position:absolute !important; width:1px; height:1px; overflow:hidden;
@@ -288,29 +337,29 @@
          outlines throughout */
       .mock{
         max-width:none; margin:0;
-        background:linear-gradient(155deg, #0d2547 0%, #0a1a2e 46%, #071a30 100%);
+        background:linear-gradient(155deg, #002060 0%, #001638 46%, #000f2c 100%);
         border:1.5px solid var(--neon); border-radius:12px; overflow:hidden;
-        box-shadow:0 0 0 1px rgba(62,214,247,.22), 0 0 26px rgba(62,214,247,.20), 0 30px 80px rgba(0,0,0,.55);
+        box-shadow:0 0 0 1px rgba(56,184,240,.22), 0 0 26px rgba(56,184,240,.20), 0 30px 80px rgba(0,0,0,.55);
         scroll-margin-top:24px;
       }
       .mock-bar{
         display:flex; align-items:center; gap:8px; padding:11px 16px;
-        background:linear-gradient(90deg, rgba(62,214,247,.14), var(--panel-2) 55%);
+        background:linear-gradient(90deg, rgba(56,184,240,.14), var(--panel-2) 55%);
         border-bottom:1px solid var(--neon);
       }
       .mock-bar .addr{
-        font-family:"IBM Plex Mono", monospace; font-size:.78rem; color:#aee6fa;
+        font-family:"IBM Plex Mono", monospace; font-size:.78rem; color:#9fdcf8;
         border:1px solid var(--neon-dim); border-radius:6px; padding:4px 12px; flex:1; max-width:340px;
-        background:rgba(62,214,247,.06);
+        background:rgba(56,184,240,.06);
         white-space:nowrap; overflow:hidden;
       }
-      .mock-body{ display:grid; grid-template-columns:208px 1fr; min-height:300px; }
-      .mock-side{ border-right:1px solid var(--neon-dim); padding:12px; background:rgba(20,150,186,.09); }
+      .mock-body{ display:grid; grid-template-columns:clamp(168px, 20vw, 208px) minmax(0,1fr); min-height:300px; }
+      .mock-side{ border-right:1px solid var(--neon-dim); padding:12px; background:rgba(16,128,232,.09); }
       .mock-side .who{ display:flex; align-items:center; gap:9px; padding:2px 8px 11px; border-bottom:1px solid var(--neon-faint); margin-bottom:10px; text-decoration:none; }
       /* Sidebar avatar above the tabs, just Nova's face in a small circle,
          cropped from her logo artwork (assets/nova-face-avatar.webp):
          no NOVA text, no chevron mark, her face fills the circle */
-      .mock-side .who img{ width:32px; height:32px; object-fit:cover; object-position:center 22%; border-radius:50%; border:1.5px solid var(--neon); box-shadow:0 0 8px rgba(62,214,247,.45); background:#081426; }
+      .mock-side .who img{ width:32px; height:32px; object-fit:cover; object-position:center 22%; border-radius:50%; border:1.5px solid var(--neon); box-shadow:0 0 8px rgba(56,184,240,.45); background:#001030; }
       .mock-side .who b{ color:var(--ink); font-family:"Rajdhani",sans-serif; letter-spacing:.08em; font-size:.95rem; }
       .tab-list{ display:flex; flex-direction:column; gap:2px; }
       .tab{
@@ -318,8 +367,8 @@
         color:var(--muted); font-size:.92rem; font-family:inherit;
         padding:7px 10px; border-radius:6px; min-height:34px; cursor:pointer;
       }
-      .tab:hover{ color:#eafff3; background:var(--tab-green-tint); border-color:var(--tab-green-faint); box-shadow:0 0 10px rgba(57,255,142,.18); }
-      .tab.on{ background:var(--tab-green-tint); color:#eafff3; border-color:var(--tab-green-dim); box-shadow:inset 2px 0 0 var(--tab-green), 0 0 12px rgba(57,255,142,.28); }
+      .tab:hover{ color:#eafcff; background:var(--tab-green-tint); border-color:var(--tab-green-faint); box-shadow:0 0 10px rgba(112,224,248,.18); }
+      .tab.on{ background:var(--tab-green-tint); color:#eafcff; border-color:var(--tab-green-dim); box-shadow:inset 2px 0 0 var(--tab-green), 0 0 12px rgba(112,224,248,.28); }
       .tab-panel[hidden]{ display:none; }
       .win-group{ margin-top:14px; border-top:1px solid var(--line-soft); padding-top:12px; }
       .mock .win-group{ border-top-color:var(--neon-faint); }
@@ -330,16 +379,16 @@
         color:var(--body); font-size:.92rem; font-family:inherit;
         padding:7px 10px; border-radius:6px; min-height:36px; cursor:pointer; margin-bottom:6px;
       }
-      .mock .win-btn{ border-color:var(--neon-dim); background:rgba(62,214,247,.05); }
+      .mock .win-btn{ border-color:var(--neon-dim); background:rgba(56,184,240,.05); }
       .win-btn:hover{ color:var(--ink); border-color:var(--accent); }
       .win-btn .pop{ font-family:"IBM Plex Mono", monospace; font-size:.64rem; letter-spacing:.08em; color:var(--accent); border:1px solid var(--line); border-radius:999px; padding:2px 7px; flex:none; }
       .mock .win-btn .pop{ border-color:var(--neon-dim); }
-      .mock-main{ padding:20px 24px; }
+      .mock-main{ padding:clamp(16px, 2.5vw, 20px) clamp(14px, 2.5vw, 24px); min-width:0; }
       .mock-main h3{ font-size:1.15rem; letter-spacing:.08em; margin-bottom:14px; }
-      .mock-main h3, .mock-main h4{ text-shadow:0 0 14px rgba(62,214,247,.28); }
+      .mock-main h3, .mock-main h4{ text-shadow:0 0 14px rgba(56,184,240,.28); }
       .panel-intro{ margin:-6px 0 18px; color:var(--muted); font-size:.97rem; max-width:640px; }
       .panel-actions{ display:flex; gap:12px; flex-wrap:wrap; margin-top:20px; }
-      .tiles{ display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; }
+      .tiles{ display:grid; grid-template-columns:repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap:12px; }
       .tile{ border:1px solid var(--line-soft); border-radius:8px; padding:12px 14px; background:var(--bg-2); }
       .tile .k{ font-size:.74rem; letter-spacing:.14em; color:var(--muted); font-family:"Rajdhani",sans-serif; font-weight:600; }
       .tile .v{ font-family:"Rajdhani",sans-serif; font-size:1.55rem; font-weight:700; color:var(--ink); line-height:1.15; }
@@ -350,21 +399,22 @@
       .info-ico{ width:19px; height:19px; flex:none; color:var(--accent); }
       .mock-rows{ margin-top:16px; border:1px solid var(--line-soft); border-radius:8px; overflow:hidden; }
       .mock-rows .row{
-        display:flex; justify-content:space-between; gap:12px; padding:10px 14px;
-        font-size:.9rem; border-bottom:1px solid var(--line-soft); background:var(--bg-2);
+        display:flex; justify-content:space-between; gap:12px; padding:10px 14px; flex-wrap:wrap;
+        font-size:.9rem; border-bottom:1px solid var(--line-soft); background:var(--bg-2); min-width:0;
       }
+      .mock-rows .row > div{ min-width:0; flex:1 1 220px; }
       .mock-rows .row:last-child{ border-bottom:none; }
       .mock-rows .row b{ color:var(--ink); font-weight:500; }
       .mock-rows .row p{ margin:3px 0 0; color:var(--muted); font-size:.88rem; max-width:560px; }
       .mock-rows .row.has-desc{ align-items:flex-start; }
       .pill{ font-family:"IBM Plex Mono", monospace; font-size:.72rem; padding:3px 9px; border-radius:999px; border:1px solid var(--line); color:var(--muted); white-space:nowrap; }
-      .pill.ok{ color:var(--good); border-color:rgba(61,220,151,.4); }
+      .pill.ok{ color:var(--good); border-color:rgba(64,200,232,.4); }
 
       /* Dashboard window inner strokes, neon blue throughout */
-      .mock .tile{ border-color:var(--neon-dim); background:rgba(62,214,247,.05); }
+      .mock .tile{ border-color:var(--neon-dim); background:rgba(56,184,240,.05); }
       .mock .mock-rows{ border-color:var(--neon-dim); }
-      .mock .mock-rows .row{ border-bottom-color:var(--neon-faint); background:rgba(62,214,247,.04); }
-      .mock .pill{ border-color:var(--neon-dim); color:#aee6fa; }
+      .mock .mock-rows .row{ border-bottom-color:var(--neon-faint); background:rgba(56,184,240,.04); }
+      .mock .pill{ border-color:var(--neon-dim); color:#9fdcf8; }
       .mock .shot{ border-color:var(--neon-dim); }
       .mock .plugin-name{ border-color:var(--neon-faint); }
       .mock .btn-ghost{ border-color:var(--neon-dim); }
@@ -374,9 +424,9 @@
       .overview-accordion{ display:grid; gap:10px; margin-top:16px; }
       .acc-item{
         border:1px solid var(--neon-dim); border-radius:8px;
-        background:rgba(8,20,38,.65); overflow:hidden;
+        background:rgba(0,16,48,.65); overflow:hidden;
       }
-      .acc-item[open]{ border-color:var(--neon); background:var(--neon-tint); box-shadow:0 0 12px rgba(62,214,247,.15); }
+      .acc-item[open]{ border-color:var(--neon); background:var(--neon-tint); box-shadow:0 0 12px rgba(56,184,240,.15); }
       .acc-item summary{
         display:flex; align-items:center; justify-content:space-between; gap:12px;
         padding:12px 14px; min-height:48px; cursor:pointer; list-style:none;
@@ -403,11 +453,11 @@
       .acc-icon svg{
         width:28px; height:28px; fill:none; stroke:var(--neon);
         stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round;
-        filter:drop-shadow(0 0 4px rgba(62,214,247,.45));
+        filter:drop-shadow(0 0 4px rgba(56,184,240,.45));
       }
       .acc-icon svg circle.node{ fill:var(--neon); stroke:none; }
-      .acc-icon svg circle.ring{ fill:rgba(62,214,247,.08); }
-      .acc-item[open ] .acc-icon svg{ filter:drop-shadow(0 0 6px rgba(62,214,247,.75)); }
+      .acc-icon svg circle.ring{ fill:rgba(56,184,240,.08); }
+      .acc-item[open ] .acc-icon svg{ filter:drop-shadow(0 0 6px rgba(56,184,240,.75)); }
       /* Accordion body, sectioned bullet list, wireframe node bullets */
       .acc-list{ list-style:none; margin:8px 0 0; padding:0; display:grid; gap:7px; max-width:640px; }
       .acc-list li{
@@ -417,7 +467,7 @@
       .acc-list li::before{
         content:""; position:absolute; left:1px; top:.52em;
         width:7px; height:7px; border:1.5px solid var(--neon); border-radius:50%;
-        background:rgba(62,214,247,.18); box-shadow:0 0 5px rgba(62,214,247,.5);
+        background:rgba(56,184,240,.18); box-shadow:0 0 5px rgba(56,184,240,.5);
       }
       .acc-list li b{ color:var(--body); font-weight:600; }
       @media (max-width: 720px){
@@ -429,19 +479,19 @@
       .log-list::before{
         content:""; position:absolute; left:9px; top:12px; bottom:12px; width:2px;
         background:linear-gradient(180deg, var(--neon), var(--neon-faint));
-        box-shadow:0 0 8px rgba(62,214,247,.35);
+        box-shadow:0 0 8px rgba(56,184,240,.35);
       }
       .log-item{
         position:relative; margin-left:34px;
         border:1px solid var(--neon-dim); border-radius:8px;
-        background:rgba(8,20,38,.65); padding:14px 16px 15px;
+        background:rgba(0,16,48,.65); padding:14px 16px 15px;
       }
       .log-item::before{
         content:""; position:absolute; left:-32px; top:20px;
         width:11px; height:11px; border:2px solid var(--neon); border-radius:50%;
-        background:var(--panel); box-shadow:0 0 7px rgba(62,214,247,.7);
+        background:var(--panel); box-shadow:0 0 7px rgba(56,184,240,.7);
       }
-      .log-item.latest{ border-color:var(--neon); background:var(--neon-tint); box-shadow:0 0 12px rgba(62,214,247,.15); }
+      .log-item.latest{ border-color:var(--neon); background:var(--neon-tint); box-shadow:0 0 12px rgba(56,184,240,.15); }
       .log-head{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
       .log-head h4{
         font-family:"Rajdhani", sans-serif; color:var(--ink);
@@ -476,17 +526,17 @@
          that one colour, so the six groups read as six coordinated
          colours on the same wireframe system */
       .plugin-group{
-        --cat:#3ed6f7; --cat-dim:rgba(62,214,247,.5); --cat-faint:rgba(62,214,247,.2);
-        --cat-tint:rgba(62,214,247,.09); --cat-glow:rgba(62,214,247,.55);
+        --cat:#38b8f0; --cat-dim:rgba(56,184,240,.5); --cat-faint:rgba(56,184,240,.2);
+        --cat-tint:rgba(56,184,240,.09); --cat-glow:rgba(56,184,240,.55);
         position:relative; padding:24px 0 26px;
       }
       .plugin-group:first-child{ padding-top:4px; }
       .plugin-group:last-child{ padding-bottom:2px; }
-      .plugin-group.cat-members{ --cat:#3ddc97; --cat-dim:rgba(61,220,151,.5); --cat-faint:rgba(61,220,151,.2); --cat-tint:rgba(61,220,151,.09); --cat-glow:rgba(61,220,151,.55); }
-      .plugin-group.cat-content{ --cat:#ffbe55; --cat-dim:rgba(255,190,85,.5); --cat-faint:rgba(255,190,85,.22); --cat-tint:rgba(255,190,85,.09); --cat-glow:rgba(255,190,85,.55); }
-      .plugin-group.cat-support{ --cat:#ff7d8a; --cat-dim:rgba(255,125,138,.5); --cat-faint:rgba(255,125,138,.22); --cat-tint:rgba(255,125,138,.09); --cat-glow:rgba(255,125,138,.55); }
-      .plugin-group.cat-posting{ --cat:#6ea8ff; --cat-dim:rgba(110,168,255,.5); --cat-faint:rgba(110,168,255,.22); --cat-tint:rgba(110,168,255,.09); --cat-glow:rgba(110,168,255,.55); }
-      .plugin-group.cat-dashboard{ --cat:#c39bff; --cat-dim:rgba(195,155,255,.5); --cat-faint:rgba(195,155,255,.22); --cat-tint:rgba(195,155,255,.09); --cat-glow:rgba(195,155,255,.55); }
+      .plugin-group.cat-members{ --cat:#40c8e8; --cat-dim:rgba(64,200,232,.5); --cat-faint:rgba(64,200,232,.2); --cat-tint:rgba(64,200,232,.09); --cat-glow:rgba(64,200,232,.55); }
+      .plugin-group.cat-content{ --cat:#1080e8; --cat-dim:rgba(16,128,232,.5); --cat-faint:rgba(16,128,232,.22); --cat-tint:rgba(16,128,232,.09); --cat-glow:rgba(16,128,232,.55); }
+      .plugin-group.cat-support{ --cat:#70e0f8; --cat-dim:rgba(112,224,248,.5); --cat-faint:rgba(112,224,248,.22); --cat-tint:rgba(112,224,248,.09); --cat-glow:rgba(112,224,248,.55); }
+      .plugin-group.cat-posting{ --cat:#28a8f0; --cat-dim:rgba(40,168,240,.5); --cat-faint:rgba(40,168,240,.22); --cat-tint:rgba(40,168,240,.09); --cat-glow:rgba(40,168,240,.55); }
+      .plugin-group.cat-dashboard{ --cat:#90e0f8; --cat-dim:rgba(144,224,248,.5); --cat-faint:rgba(144,224,248,.22); --cat-tint:rgba(144,224,248,.09); --cat-glow:rgba(144,224,248,.55); }
       /* Divider separator between categories, a wire that fades in
          from both edges in the following category's colour, with a
          small node diamond sitting on it in the middle */
@@ -530,10 +580,10 @@
       .plugin-ico svg{
         width:15px; height:15px; fill:none; stroke:var(--cat, var(--neon));
         stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round;
-        filter:drop-shadow(0 0 3px var(--cat-glow, rgba(62,214,247,.5)));
+        filter:drop-shadow(0 0 3px var(--cat-glow, rgba(56,184,240,.5)));
       }
       .plugin-ico svg circle.node{ fill:var(--cat, var(--neon)); stroke:none; }
-      .plugin-name:hover .plugin-ico svg, .plugin-name[aria-expanded="true"] .plugin-ico svg{ stroke:var(--cat, var(--neon)); filter:drop-shadow(0 0 6px var(--cat-glow, rgba(62,214,247,.7))); }
+      .plugin-name:hover .plugin-ico svg, .plugin-name[aria-expanded="true"] .plugin-ico svg{ stroke:var(--cat, var(--neon)); filter:drop-shadow(0 0 6px var(--cat-glow, rgba(56,184,240,.7))); }
       .plugin-names{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
       .plugin-name{
         background:var(--bg-2); border:1px solid var(--line-soft); border-radius:999px;
@@ -602,8 +652,8 @@
       .version-indicator{
         display:grid; grid-template-columns:minmax(0, 1.2fr) minmax(0, 1fr);
         border:1.5px solid var(--neon); border-radius:10px; overflow:hidden;
-        background:rgba(8,20,38,.78); margin:0 0 24px;
-        box-shadow:0 0 16px rgba(62,214,247,.20);
+        background:rgba(0,16,48,.78); margin:0 0 24px;
+        box-shadow:0 0 16px rgba(56,184,240,.20);
       }
       .version-indicator-media{ line-height:0; min-width:0; }
       .version-indicator-media img{
@@ -633,7 +683,7 @@
       /* Downloads box, every download button together in one tidy group */
       .dl-box{
         border:1px solid var(--neon-dim); border-radius:10px;
-        background:rgba(62,214,247,.05); padding:16px; margin:20px 0 8px;
+        background:rgba(56,184,240,.05); padding:16px; margin:20px 0 8px;
       }
       .dl-box-lbl{
         font-size:.72rem; letter-spacing:.14em; color:var(--muted);
@@ -648,7 +698,7 @@
       .version-indicator-body .hosted-line{ margin:2px 0 0; font-size:.88rem; }
       .version-indicator-body .hosted-line + .btn{ margin-top:2px; }
       .dl-box .dl-actions{ margin:0; }
-      /* The two red PDF buttons sit together as a pair, below and
+      /* The two blue PDF buttons sit together as a pair, below and
          separate from the single main APK download button above them */
       .dl-box .dl-actions.dl-pair{ margin-top:12px; }
       .dl-box .btn{ flex:1 1 180px; min-width:0; }
@@ -665,7 +715,7 @@
          the repository and the current release page */
       .github-box{
         border:1px solid var(--neon-dim); border-radius:10px;
-        background:rgba(62,214,247,.05); padding:18px; margin-top:26px;
+        background:rgba(56,184,240,.05); padding:18px; margin-top:26px;
       }
       .github-h{ font-family:"Rajdhani", sans-serif; color:var(--ink); font-size:1.15rem; letter-spacing:.08em; margin:0 0 8px; }
       .github-box > p{ margin:0 0 12px; color:var(--muted); font-size:.95rem; line-height:1.55; }
@@ -685,7 +735,7 @@
          from the PDF) stacked in order, so it reads right here on any
          device, with buttons above the pages to open the original PDF
          file itself or download it */
-      .pdf-frame{ display:block; width:100%; height:68vh; border:1px solid var(--neon-dim); border-radius:8px; background:#0a1a2e; }
+      .pdf-frame{ display:block; width:100%; height:68vh; border:1px solid var(--neon-dim); border-radius:8px; background:#001638; }
       .pdf-open-note{ margin:12px 0 0; text-align:center; color:var(--muted); font-size:.92rem; }
       .pdf-actions{ display:flex; gap:12px; flex-wrap:wrap; margin:0 0 10px; }
       .pdf-actions .btn{ flex:1 1 200px; min-width:0; }
@@ -712,10 +762,10 @@
       .steps b{ color:var(--ink); font-weight:600; }
       .cmd{
         display:inline-flex; align-items:center; gap:10px; margin-top:8px;
-        background:#04101f; border:1px solid var(--line); border-radius:8px; padding:6px 6px 6px 14px;
+        background:#000a24; border:1px solid var(--line); border-radius:8px; padding:6px 6px 6px 14px;
         max-width:100%;
       }
-      .cmd code{ font-family:"IBM Plex Mono", monospace; font-size:.86rem; color:#aee6fa; overflow-x:auto; white-space:nowrap; }
+      .cmd code{ font-family:"IBM Plex Mono", monospace; font-size:.86rem; color:#9fdcf8; overflow-x:auto; white-space:nowrap; }
       .cmd button{
         flex:none; border:1px solid var(--line); background:var(--panel-2); color:var(--ink);
         border-radius:6px; padding:6px 13px; font-size:.82rem; font-weight:600; min-height:36px;
@@ -723,7 +773,7 @@
       .cmd button:hover{ border-color:var(--accent); color:var(--accent); }
 
       /* Features (overlay content) */
-      .feat-grid{ display:grid; grid-template-columns:repeat(2, 1fr); gap:16px; }
+      .feat-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap:16px; }
       .feat{
         position:relative; background:var(--panel); border:1px solid var(--line-soft);
         border-radius:var(--radius); padding:24px 20px 20px;
@@ -748,7 +798,7 @@
       .plugins-summary-note b{ color:var(--body); font-weight:600; }
 
       /* Tips (overlay content) */
-      .tips-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px 28px; }
+      .tips-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap:16px 28px; }
       .tip{ border-top:1px solid var(--line); padding:20px 2px 4px; }
       .tip h4{ font-family:"Rajdhani", sans-serif; color:var(--ink); font-size:1.15rem; letter-spacing:.04em; display:flex; align-items:baseline; gap:10px; margin:0; }
       .tip h4 .n{ font-family:"IBM Plex Mono", monospace; font-size:.8rem; color:var(--accent); }
@@ -769,7 +819,7 @@
         display:flex; align-items:center; justify-content:center; padding:20px;
       }
       .overlay[hidden]{ display:none; }
-      .overlay-backdrop{ position:absolute; inset:0; background:rgba(3,8,16,.74); backdrop-filter:blur(4px); }
+      .overlay-backdrop{ position:absolute; inset:0; background:rgba(0,6,18,.74); backdrop-filter:blur(4px); }
       .overlay-window{
         position:relative; width:100%; max-width:880px; max-height:88vh; overflow-y:auto;
         background:var(--panel); border:1px solid var(--line); border-radius:12px;
@@ -780,7 +830,7 @@
         display:flex; align-items:center; gap:8px; padding:11px 16px;
         background:var(--panel-2); border-bottom:1px solid var(--line-soft);
       }
-      .overlay-bar .dot{ width:11px; height:11px; border-radius:50%; background:#274b6b; flex:none; }
+      .overlay-bar .dot{ width:11px; height:11px; border-radius:50%; background:#104a80; flex:none; }
       .overlay-bar .dot:first-child{ background:var(--albiar); }
       .overlay-title{
         margin-left:10px; font-family:"Rajdhani", sans-serif; font-weight:700;
@@ -806,24 +856,31 @@
            inside a coarser grid (48px cells), both in faint neon blue
            over a near-black base with a soft top glow and a gentle
            vertical fade, drawn in CSS, no artwork image behind Nova */
-        background-color:#02060f;
+        background-color:#000614;
         background-image:
-          radial-gradient(ellipse 90% 55% at 50% 0%, rgba(20,150,186,.07), transparent 70%),
-          repeating-linear-gradient(90deg, rgba(62,214,247,.028) 0, rgba(62,214,247,.028) 1px, transparent 1px, transparent 12px),
-          repeating-linear-gradient(0deg, rgba(62,214,247,.028) 0, rgba(62,214,247,.028) 1px, transparent 1px, transparent 12px),
-          repeating-linear-gradient(90deg, rgba(62,214,247,.07) 0, rgba(62,214,247,.07) 1px, transparent 1px, transparent 48px),
-          repeating-linear-gradient(0deg, rgba(62,214,247,.07) 0, rgba(62,214,247,.07) 1px, transparent 1px, transparent 48px),
-          linear-gradient(180deg, rgba(3,9,20,.89), rgba(2,6,14,.95) 48%, rgba(1,3,8,.98));
+          radial-gradient(ellipse 90% 55% at 50% 0%, rgba(16,128,232,.07), transparent 70%),
+          repeating-linear-gradient(90deg, rgba(56,184,240,.028) 0, rgba(56,184,240,.028) 1px, transparent 1px, transparent 12px),
+          repeating-linear-gradient(0deg, rgba(56,184,240,.028) 0, rgba(56,184,240,.028) 1px, transparent 1px, transparent 12px),
+          repeating-linear-gradient(90deg, rgba(56,184,240,.07) 0, rgba(56,184,240,.07) 1px, transparent 1px, transparent 48px),
+          repeating-linear-gradient(0deg, rgba(56,184,240,.07) 0, rgba(56,184,240,.07) 1px, transparent 1px, transparent 48px),
+          linear-gradient(180deg, rgba(0,8,24,.89), rgba(0,5,16,.95) 48%, rgba(1,3,8,.98));
         background-size:cover, auto, auto, auto, auto, cover;
         background-position:center top, center, center, center, center, center;
         background-repeat:no-repeat, repeat, repeat, repeat, repeat, no-repeat;
         position:relative;
-        box-shadow:inset 0 1px 0 rgba(62,214,247,.08);
+        box-shadow:inset 0 1px 0 rgba(56,184,240,.08);
         overflow:hidden;
       }
+      /* The footer's content sits in a wrap layer above the mesh
+         ground: the wrap is transparent to the pointer, while Nova's
+         plate (see .foot-center below), the chips and the chip
+         message window inside the cloud switch the pointer back on
+         for themselves */
+      footer > .wrap{ position:relative; z-index:1; pointer-events:none; }
+      .foot-center, .tech-chip, .tech-tooltip{ pointer-events:auto; }
       /* Footer cloud, Nova in the middle, the stack that powers her scattered
          around her, every chip sitting level, wired back into her */
-      .foot-cloud{ position:relative; max-width:980px; margin:0 auto; min-height:500px; }
+      .foot-cloud{ position:relative; max-width:980px; margin:0 auto; min-height:500px; pointer-events:none; }
       /* Soft depth behind the icons: a purely radial elliptical
          vignette with no box, no border-radius and no inset shadow,
          the old rectangular version's straight shadow edges showed
@@ -832,76 +889,53 @@
       .foot-cloud::before{
         content:""; position:absolute; z-index:0; pointer-events:none;
         inset:-48px -70px;
-        background:radial-gradient(ellipse 62% 58% at 50% 50%, rgba(0,0,0,.30) 0%, rgba(0,0,0,.16) 52%, rgba(0,0,0,0) 78%);
+        background:radial-gradient(ellipse 62% 58% at 50% 50%, rgba(0,0,0,.18) 0%, rgba(0,0,0,.09) 52%, rgba(0,0,0,0) 78%);
       }
       .foot-wires{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; }
       .foot-wires polyline, .foot-wires line{
-        fill:none; stroke:rgba(62,214,247,.42); stroke-width:1.1;
-        filter:drop-shadow(0 0 4px rgba(62,214,247,.45));
+        fill:none; stroke:rgba(56,184,240,.42); stroke-width:1.1;
+        filter:drop-shadow(0 0 4px rgba(56,184,240,.45));
       }
-      .foot-wires circle{ fill:#aeeeff; filter:drop-shadow(0 0 5px rgba(62,214,247,.95)); }
-      .foot-wires circle.dim{ fill:#3ed6f7; opacity:.65; }
+      .foot-wires circle{ fill:#b8f8f8; filter:drop-shadow(0 0 5px rgba(56,184,240,.95)); }
+      .foot-wires circle.dim{ fill:#38b8f0; opacity:.65; }
+      /* Nova in the main footer is a smaller plate in the middle
+         of the cloud now, no longer the full-footer background:
+         her link sits inside .foot-cloud, centred on the point
+         the chip wires converge on (50% across, 47% down, the hub
+         node of .foot-wires), at z-index:0 BEHIND the icon line
+         nodes, the wire lines and node dots of .foot-wires
+         (z-index:1) and the tech chips (z-index:3) that run over
+         her. Tapping her still pins the hint below the cloud (the
+         page script toggles the footer's .hint-on class); it never
+         scrolls the page */
       .foot-center{
-        position:absolute; left:50%; top:47%; transform:translate(-50%,-50%);
-        z-index:2; width:380px; text-align:center; text-decoration:none; display:block;
+        position:absolute; left:50%; top:47%; z-index:0;
+        transform:translate(-50%,-50%);
+        width:280px; max-width:62%;
+        text-decoration:none; display:block; line-height:0;
       }
-      /* The footer Nova is the wireframe figure on her own, the
-         same AI-upscaled avatar as the header logo
-         (assets/nova-avatar-ai-black.webp): the cyan wireframe
-         figure on a solid black ground, screen-blended so the black
-         drops out and the footer's mesh grid shows through around
-         her: no circular HUD ring, no shield, no NOVA name, just
-         her, standing in the middle of the chip cloud with the chip
-         wires running into her from every side, lit by the glow
-         baked into the artwork itself. No drop-shadow, a shadow
-         filter would trace the rectangular frame of an opaque image
-         instead of her silhouette, so her hover glow pulses her
-         brightness instead (see foot-breathe below). This is the
-         footer at every width, the narrow-screen rules only
-         scale the cloud down, they never swap her out */
+      /* The footer Nova is the logo artwork itself, standing
+         still: the still frame of the header logo avatar GIF
+         (assets/nova-logo-still.webp, 480×480), so she carries
+         the logo GIF's own elements with her, the circular HUD
+         ring around her, the shield outline behind her, the NOVA
+         name in wireframe letters beneath her and the slogan
+         'NEURAL • OPERATION • VIRTUAL • ASSISTANT' under the name.
+         A still image at its natural size inside the plate frame,
+         never enlarged to fill anything: no GIF loop, no breathing
+         glow, no zoom, no hover or tap animation, she does not
+         move at all. The plate is framed like the header logo
+         plate, the same thin neon edge and a soft static glow,
+         with the artwork's own dark ground kept inside the frame.
+         This is the footer at every width, the narrow-screen
+         rules only scale the plate down with the cloud, they never
+         swap her out */
       .foot-avatar-figure{
-        width:100%; max-width:100%; height:auto; display:block; margin:0 auto;
-        background:transparent;
-        mix-blend-mode:screen;
-        filter:none;
-      }
-      /* Breathing glow, while Nova's footer figure is hovered,
-         keyboard-focused, pressed, or pinned by a tap (a tap toggles
-         the .glow-on class on the link itself, the same pin the
-         header logo uses, plus the footer's .hint-on class; it only
-         pins the hint and the glow, it never scrolls the page), her outer
-         glow swells and fades in a slow, rhythmic pulse, like
-         breathing, at the same strength as the header Nova's pulse.
-         The pulse animates only the two neon drop-shadows
-         that follow her silhouette; the dark grounding shadow stays
-         steady so she never lifts off the mesh. At rest she keeps
-         the plain glow above, no animation runs. Under reduced
-         motion the pulse is replaced by the same strong static
-         glow the header logo falls back to */
-      @keyframes foot-breathe{
-        0%, 100%{
-          filter:brightness(1.06);
-        }
-        50%{
-          filter:brightness(1.28);
-        }
-      }
-      .foot-center:hover .foot-avatar-figure,
-      .foot-center:focus-visible .foot-avatar-figure,
-      .foot-center:active .foot-avatar-figure,
-      .foot-center.glow-on .foot-avatar-figure,
-      footer.hint-on .foot-avatar-figure{
-        animation:foot-breathe 2.8s ease-in-out infinite;
-      }
-      @media (prefers-reduced-motion: reduce){
-        .foot-center:hover .foot-avatar-figure,
-        .foot-center:focus-visible .foot-avatar-figure,
-        .foot-center:active .foot-avatar-figure,
-        .foot-center.glow-on .foot-avatar-figure,
-        footer.hint-on .foot-avatar-figure{
-          animation:none;
-          filter:brightness(1.2);
-        }
+        width:100%; height:auto; display:block; margin:0;
+        border-radius:12px;
+        border:1.5px solid var(--neon);
+        background:#000a24;
+        box-shadow:0 0 0 1px rgba(56,184,240,.22), 0 0 26px rgba(56,184,240,.20), 0 24px 54px rgba(0,0,0,.55);
       }
       /* The footer is the desktop cloud at every width and in both
          view modes, so the old mobile-only bust artwork is never
@@ -912,7 +946,7 @@
       .mock-rows .cmd code{ flex:1; }
       .tech-chip{
         position:absolute; z-index:3; display:inline-flex; align-items:center; gap:8px;
-        background:rgba(7,17,32,.88); border:1px solid var(--line); border-radius:999px;
+        background:rgba(0,12,32,.88); border:1px solid var(--line); border-radius:999px;
         padding:6px 13px 6px 7px; color:var(--ink); white-space:nowrap;
         font-family:"Rajdhani", sans-serif; font-weight:600; letter-spacing:.05em; font-size:.95rem;
         box-shadow:0 8px 22px rgba(0,0,0,.35);
@@ -923,13 +957,13 @@
         font-family:"IBM Plex Mono", monospace; font-size:.66rem; font-weight:500; line-height:1;
       }
       .tech-chip .tech-ico svg{ width:17px; height:17px; }
-      .ico-node{ background:rgba(61,220,151,.16); color:#3ddc97; border:1px solid rgba(61,220,151,.5); }
+      .ico-node{ background:rgba(64,200,232,.16); color:#40c8e8; border:1px solid rgba(64,200,232,.5); }
       .ico-js{ background:#f7df1e; color:#1a1a05; border:1px solid #f7df1e; font-weight:700; }
       .ico-py{ background:rgba(53,114,165,.25); color:#ffd343; border:1px solid rgba(255,212,67,.55); }
       .ico-discord{ background:rgba(88,101,242,.22); color:#aab3ff; border:1px solid rgba(88,101,242,.65); }
-      .ico-termux{ background:#04140a; color:#3ddc97; border:1px solid rgba(61,220,151,.55); }
+      .ico-termux{ background:#04140a; color:#40c8e8; border:1px solid rgba(64,200,232,.55); }
       .ico-android{ background:rgba(61,220,132,.14); color:#3ddc84; border:1px solid rgba(61,220,132,.5); }
-      .ico-pillow{ background:rgba(62,214,247,.13); color:var(--accent); border:1px solid rgba(62,214,247,.5); }
+      .ico-pillow{ background:rgba(56,184,240,.13); color:var(--accent); border:1px solid rgba(56,184,240,.5); }
       /* Voice dependency chips, added alongside Pillow when voice
          landed: FFmpeg, yt-dlp and eSpeak NG power the soundboard,
          music and text-to-speech, each in its own colour on the
@@ -939,13 +973,13 @@
       .ico-espeak{ background:rgba(255,170,40,.13); color:#ffc46b; border:1px solid rgba(255,170,40,.5); }
       .ico-json{ background:rgba(233,243,251,.1); color:var(--ink); border:1px solid var(--line); }
       .ico-github{ background:rgba(233,243,251,.1); color:var(--ink); border:1px solid var(--line); }
-      .ico-ws{ background:rgba(20,150,186,.16); color:#8cecff; border:1px solid rgba(20,150,186,.6); }
+      .ico-ws{ background:rgba(16,128,232,.16); color:#70e0f8; border:1px solid rgba(16,128,232,.6); }
       /* Credits chip, the extra chip centred below Nova in the footer
          cloud. On narrow screens it drops to the very bottom centre
          so it stays clear of the chips along the bottom row, and the
          FFmpeg and yt-dlp voice chips drop to that same bottom line,
          one at each corner, so the bottom row never crowds on a phone */
-      .ico-credits{ background:rgba(20,150,186,.22); color:#aee6fa; border:1px solid rgba(20,150,186,.65); font-weight:700; }
+      .ico-credits{ background:rgba(16,128,232,.22); color:#9fdcf8; border:1px solid rgba(16,128,232,.65); font-weight:700; }
       @media (max-width: 720px){
         .chip-credits{ top:95% !important; }
         .chip-ffmpeg{ left:4% !important; top:95% !important; }
@@ -982,7 +1016,7 @@
         /* Neon blue separator matching the main footer's top border,
            the same stroke as the dashboard window (.mock) */
         border-top:1.5px solid var(--neon);
-        box-shadow:inset 0 1px 0 rgba(62,214,247,.08);
+        box-shadow:inset 0 1px 0 rgba(56,184,240,.08);
         background:#1e2124;
         padding:44px 0 52px;
       }
@@ -1049,18 +1083,18 @@
         width:340px; max-width:calc(100% - 28px);
         background:var(--panel-2); border:1.5px solid var(--neon); border-radius:12px;
         padding:0; text-align:left; overflow:hidden;
-        box-shadow:0 0 22px rgba(62,214,247,.25), 0 24px 54px rgba(0,0,0,.62);
+        box-shadow:0 0 22px rgba(56,184,240,.25), 0 24px 54px rgba(0,0,0,.62);
       }
       .tech-tooltip[hidden]{ display:none; }
       .tech-win-bar{
         display:flex; align-items:center; gap:9px;
         padding:10px 12px 10px 14px;
-        background:linear-gradient(90deg, rgba(62,214,247,.16), var(--panel) 62%);
+        background:linear-gradient(90deg, rgba(56,184,240,.16), var(--panel) 62%);
         border-bottom:1px solid var(--neon-dim);
       }
       .tech-win-dot{
         flex:none; width:10px; height:10px; border-radius:50%;
-        background:var(--neon); box-shadow:0 0 7px rgba(62,214,247,.8);
+        background:var(--neon); box-shadow:0 0 7px rgba(56,184,240,.8);
       }
       .tech-tooltip b{
         flex:1 1 auto; min-width:0;
@@ -1070,12 +1104,12 @@
       .tech-win-close{
         flex:none; width:34px; height:34px; min-height:34px; padding:0;
         display:inline-flex; align-items:center; justify-content:center;
-        border-radius:7px; border:1px solid var(--neon-dim); background:rgba(8,20,38,.72);
+        border-radius:7px; border:1px solid var(--neon-dim); background:rgba(0,16,48,.72);
         color:var(--ink); font-size:1.2rem; line-height:1; cursor:pointer;
       }
       .tech-win-close:hover{ border-color:var(--neon); color:var(--neon); }
       .tech-win-close:focus-visible{ outline:2px solid var(--neon); outline-offset:2px; }
-      .tech-win-body{ padding:14px 16px 16px; background:rgba(8,20,38,.94); }
+      .tech-win-body{ padding:14px 16px 16px; background:rgba(0,16,48,.94); }
       .tech-tooltip p{ margin:0; font-size:.95rem; line-height:1.55; color:var(--body); }
       .tech-tip-link-wrap{ margin-top:10px !important; }
       .tech-tip-link-wrap[hidden]{ display:none; }
@@ -1083,7 +1117,7 @@
         color:var(--accent); font-family:"IBM Plex Mono", monospace; font-size:.88rem;
         word-break:break-all;
       }
-      .tech-tip-link-wrap a:hover{ color:#aeeeff; }
+      .tech-tip-link-wrap a:hover{ color:#b8f8f8; }
 
       .toast{
         position:fixed; left:50%; bottom:26px; transform:translate(-50%, 20px);
@@ -1107,8 +1141,8 @@
         position:fixed; right:20px; bottom:calc(20px + env(safe-area-inset-bottom)); z-index:70;
         width:52px; height:52px; min-height:52px; padding:0; border-radius:50%;
         display:inline-flex; align-items:center; justify-content:center;
-        background:rgba(8,20,38,.88); border:1.5px solid var(--neon-dim); color:var(--neon);
-        box-shadow:0 0 14px rgba(62,214,247,.22), 0 14px 30px rgba(0,0,0,.45);
+        background:rgba(0,16,48,.88); border:1.5px solid var(--neon-dim); color:var(--neon);
+        box-shadow:0 0 14px rgba(56,184,240,.22), 0 14px 30px rgba(0,0,0,.45);
         opacity:.45; transform:translateY(4px);
         transition:opacity .22s ease, transform .22s ease, border-color .15s, box-shadow .15s;
         cursor:pointer; -webkit-tap-highlight-color:transparent;
@@ -1117,12 +1151,12 @@
       .to-top svg{
         width:26px; height:26px; fill:none; stroke:var(--neon);
         stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round;
-        filter:drop-shadow(0 0 4px rgba(62,214,247,.55));
+        filter:drop-shadow(0 0 4px rgba(56,184,240,.55));
       }
       .to-top svg circle.node{ fill:var(--neon); stroke:none; }
       .to-top:hover, .to-top:focus-visible{
-        border-color:var(--neon); color:#aeeeff;
-        box-shadow:0 0 22px rgba(62,214,247,.5), 0 14px 30px rgba(0,0,0,.45);
+        border-color:var(--neon); color:#b8f8f8;
+        box-shadow:0 0 22px rgba(56,184,240,.5), 0 14px 30px rgba(0,0,0,.45);
         outline:none;
       }
       .to-top:active{ transform:translateY(1px); }
@@ -1163,7 +1197,7 @@
           opacity:.88;
           -webkit-mask-image:none;
           mask-image:none;
-          filter:drop-shadow(0 0 22px rgba(62,214,247,.28));
+          filter:drop-shadow(0 0 22px rgba(56,184,240,.28));
         }
         /* "NOVA" over her knees, the knees sit about two-thirds down the
            full-body artwork (67.5% of its height), so the wordmark is
@@ -1195,7 +1229,7 @@
         .mock-side .who{ display:none; }
         .tab-list{ flex-direction:row; flex-wrap:wrap; gap:6px; }
         .tab{ width:auto; flex:1 1 28%; text-align:center; border:1px solid var(--line-soft); }
-        .tab.on{ box-shadow:inset 0 -2px 0 var(--tab-green), 0 0 12px rgba(57,255,142,.28); border-color:var(--tab-green-dim); }
+        .tab.on{ box-shadow:inset 0 -2px 0 var(--tab-green), 0 0 12px rgba(112,224,248,.28); border-color:var(--tab-green-dim); }
         .win-group{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
         .win-group-lbl{ width:100%; padding:0 2px 2px; }
         .win-btn{ width:auto; flex:1 1 42%; margin-bottom:0; }
@@ -1204,16 +1238,17 @@
         .overlay{ padding:10px; }
         .overlay-body{ padding:18px 16px; }
         /* Main footer, the desktop footer at phone width too: the
-           same mesh grid ground, Nova's wireframe figure in the
-           middle, the wires running out to her, and the tech chips
-           scattered around her at their desktop positions. Only the
-           scale shrinks to fit the narrow screen, the figure and
-           the chips get smaller and the cloud shorter, so the phone
-           footer reads exactly like the desktop one, never a separate
-           bust-and-grid layout */
+           same mesh grid ground, Nova's still logo plate in the
+           middle behind the wires, the wires running over her, and
+           the tech chips scattered around her at their desktop
+           positions. Only the scale shrinks to fit the narrow
+           screen, the plate and the chips get smaller and the cloud
+           shorter, so the phone footer reads exactly like the
+           desktop one, never a separate bust-and-grid layout */
         footer{ padding:34px 0 44px; }
         .foot-cloud{ min-height:460px; max-width:560px; }
-        .foot-center{ width:230px; }
+        /* Her plate scales down with the cloud at phone width */
+        .foot-center{ width:180px; }
         .foot-avatar-figure{ display:block; }
         .foot-avatar-bust{ display:none; }
         .tech-chip{
@@ -1228,7 +1263,7 @@
          clear of Nova at their scattered desktop positions */
       @media (max-width: 380px){
         .foot-cloud{ min-height:420px; }
-        .foot-center{ width:200px; }
+        .foot-center{ width:160px; }
         .tech-chip{ font-size:.68rem; padding:3px 8px 3px 4px; gap:4px; }
         .tech-chip .tech-ico{ width:21px; height:21px; }
         .tech-chip .tech-ico svg{ width:12px; height:12px; }
@@ -1243,8 +1278,8 @@
       .view-mode{ width:100%; margin-top:18px; }
       .view-toggle{
         display:flex; gap:0; border:1.5px solid var(--neon-dim); border-radius:8px;
-        overflow:hidden; background:rgba(8,20,38,.72);
-        box-shadow:0 0 12px rgba(62,214,247,.12);
+        overflow:hidden; background:rgba(0,16,48,.72);
+        box-shadow:0 0 12px rgba(56,184,240,.12);
       }
       .view-btn{
         flex:1 1 50%; min-height:42px; padding:9px 10px;
@@ -1257,7 +1292,7 @@
       .view-btn:focus-visible{ outline:2px solid var(--neon); outline-offset:-2px; }
       .view-btn.on{
         background:var(--neon); color:var(--accent-ink);
-        box-shadow:0 0 14px rgba(62,214,247,.35);
+        box-shadow:0 0 14px rgba(56,184,240,.35);
       }
 
       /* ---------- Third footer, social network icons ---------- */
@@ -1267,17 +1302,17 @@
          the name in light gray */
       .social-footer{
         border-top:1.5px solid var(--neon);
-        box-shadow:inset 0 1px 0 rgba(62,214,247,.08);
+        box-shadow:inset 0 1px 0 rgba(56,184,240,.08);
         /* The main footer's mesh grid, continued: the same 12px fine
            mesh inside the same 48px coarse grid, in the same faint
            neon blue over the same near-black base */
-        background-color:#02060f;
+        background-color:#000614;
         background-image:
-          repeating-linear-gradient(90deg, rgba(62,214,247,.028) 0, rgba(62,214,247,.028) 1px, transparent 1px, transparent 12px),
-          repeating-linear-gradient(0deg, rgba(62,214,247,.028) 0, rgba(62,214,247,.028) 1px, transparent 1px, transparent 12px),
-          repeating-linear-gradient(90deg, rgba(62,214,247,.07) 0, rgba(62,214,247,.07) 1px, transparent 1px, transparent 48px),
-          repeating-linear-gradient(0deg, rgba(62,214,247,.07) 0, rgba(62,214,247,.07) 1px, transparent 1px, transparent 48px),
-          linear-gradient(180deg, rgba(3,9,20,.92), rgba(2,6,14,.96));
+          repeating-linear-gradient(90deg, rgba(56,184,240,.028) 0, rgba(56,184,240,.028) 1px, transparent 1px, transparent 12px),
+          repeating-linear-gradient(0deg, rgba(56,184,240,.028) 0, rgba(56,184,240,.028) 1px, transparent 1px, transparent 12px),
+          repeating-linear-gradient(90deg, rgba(56,184,240,.07) 0, rgba(56,184,240,.07) 1px, transparent 1px, transparent 48px),
+          repeating-linear-gradient(0deg, rgba(56,184,240,.07) 0, rgba(56,184,240,.07) 1px, transparent 1px, transparent 48px),
+          linear-gradient(180deg, rgba(0,8,24,.92), rgba(0,5,16,.96));
         background-size:auto, auto, auto, auto, cover;
         background-position:center, center, center, center, center;
         background-repeat:repeat, repeat, repeat, repeat, no-repeat;
@@ -1304,7 +1339,7 @@
       .social-icon{
         position:relative; z-index:2; flex:none;
         width:52px; height:52px; border-radius:50%;
-        border:1.5px solid var(--neon-dim); background:rgba(8,20,38,.82);
+        border:1.5px solid var(--neon-dim); background:rgba(0,16,48,.82);
         display:flex; align-items:center; justify-content:center;
         transition:border-color .18s, color .18s, box-shadow .18s, transform .18s;
       }
@@ -1330,8 +1365,8 @@
       }
       .social-link:hover, .social-link:focus-visible{ color:var(--ink); outline:none; }
       .social-link:hover .social-icon, .social-link:focus-visible .social-icon{
-        border-color:var(--neon); color:#aeeeff; transform:translateY(-2px);
-        box-shadow:0 0 16px rgba(62,214,247,.45), 0 10px 22px rgba(0,0,0,.4);
+        border-color:var(--neon); color:#b8f8f8; transform:translateY(-2px);
+        box-shadow:0 0 16px rgba(56,184,240,.45), 0 10px 22px rgba(0,0,0,.4);
       }
       .social-link:hover .social-label, .social-link:focus-visible .social-label{
         opacity:1; visibility:visible; transform:translate(-50%, 0) scale(1);
@@ -1355,13 +1390,13 @@
         position:relative;
         border-top:none;
         box-shadow:none;
-        background-color:#02060f;
+        background-color:#000614;
         background-image:
-          repeating-linear-gradient(90deg, rgba(62,214,247,.028) 0, rgba(62,214,247,.028) 1px, transparent 1px, transparent 12px),
-          repeating-linear-gradient(0deg, rgba(62,214,247,.028) 0, rgba(62,214,247,.028) 1px, transparent 1px, transparent 12px),
-          repeating-linear-gradient(90deg, rgba(62,214,247,.07) 0, rgba(62,214,247,.07) 1px, transparent 1px, transparent 48px),
-          repeating-linear-gradient(0deg, rgba(62,214,247,.07) 0, rgba(62,214,247,.07) 1px, transparent 1px, transparent 48px),
-          linear-gradient(180deg, rgba(3,9,20,.92), rgba(2,6,14,.96));
+          repeating-linear-gradient(90deg, rgba(56,184,240,.028) 0, rgba(56,184,240,.028) 1px, transparent 1px, transparent 12px),
+          repeating-linear-gradient(0deg, rgba(56,184,240,.028) 0, rgba(56,184,240,.028) 1px, transparent 1px, transparent 12px),
+          repeating-linear-gradient(90deg, rgba(56,184,240,.07) 0, rgba(56,184,240,.07) 1px, transparent 1px, transparent 48px),
+          repeating-linear-gradient(0deg, rgba(56,184,240,.07) 0, rgba(56,184,240,.07) 1px, transparent 1px, transparent 48px),
+          linear-gradient(180deg, rgba(0,8,24,.92), rgba(0,5,16,.96));
         background-size:auto, auto, auto, auto, cover;
         background-position:center, center, center, center, center;
         background-repeat:repeat, repeat, repeat, repeat, no-repeat;
@@ -1374,7 +1409,7 @@
         transform:translateX(-50%);
         width:50%; height:1.5px;
         background:var(--neon);
-        box-shadow:0 0 12px rgba(62,214,247,.45), 0 0 4px rgba(62,214,247,.35);
+        box-shadow:0 0 12px rgba(56,184,240,.45), 0 0 4px rgba(56,184,240,.35);
       }
       /* The snippet itself, a single panel clipped from the
          Updates tab log by the page script (see buildWhatsNew):
@@ -1393,8 +1428,8 @@
         color:var(--muted); font-size:.9rem; line-height:1.5;
         padding:9px 18px;
         border:1px solid var(--neon-dim); border-radius:999px;
-        background:rgba(8,20,38,.55);
-        box-shadow:0 0 12px rgba(62,214,247,.08);
+        background:rgba(0,16,48,.55);
+        box-shadow:0 0 12px rgba(56,184,240,.08);
       }
       .whats-new-blurb b{ color:var(--body); font-weight:600; }
       /* Last updated, the date of the newest update-log entry,
@@ -1408,8 +1443,8 @@
       .whats-new{
         max-width:780px; margin:0 auto; text-align:left;
         border:1px solid var(--neon-dim); border-radius:12px;
-        background:rgba(8,20,38,.82); padding:20px 22px 16px;
-        box-shadow:0 0 18px rgba(62,214,247,.10), 0 18px 44px rgba(0,0,0,.35);
+        background:rgba(0,16,48,.82); padding:20px 22px 16px;
+        box-shadow:0 0 18px rgba(56,184,240,.10), 0 18px 44px rgba(0,0,0,.35);
       }
       .whats-new-head{
         display:flex; align-items:center; justify-content:space-between;
@@ -1417,7 +1452,7 @@
       }
       .whats-new-title{
         font-size:1.4rem; letter-spacing:.08em; line-height:1.15; margin:0;
-        text-shadow:0 0 14px rgba(62,214,247,.28);
+        text-shadow:0 0 14px rgba(56,184,240,.28);
       }
       .whats-new-badge{
         font-family:"IBM Plex Mono", monospace; font-size:.66rem; letter-spacing:.1em;
@@ -1433,7 +1468,7 @@
       }
       .whats-new-date{
         font-family:"IBM Plex Mono", monospace; font-size:.7rem; letter-spacing:.06em;
-        color:#aee6fa; border:1px solid var(--neon-dim); border-radius:999px; padding:2px 8px;
+        color:#9fdcf8; border:1px solid var(--neon-dim); border-radius:999px; padding:2px 8px;
       }
       .whats-new-tag{
         font-family:"IBM Plex Mono", monospace; font-size:.64rem; letter-spacing:.1em;
@@ -1451,7 +1486,7 @@
         color:var(--neon); font-family:"Rajdhani", sans-serif; font-weight:700;
         font-size:1rem; letter-spacing:.08em; cursor:pointer;
       }
-      .whats-new-link:hover{ color:#aeeeff; text-decoration:underline; text-underline-offset:4px; }
+      .whats-new-link:hover{ color:#b8f8f8; text-decoration:underline; text-underline-offset:4px; }
       .whats-new-link:focus-visible{ outline:2px solid var(--neon); outline-offset:2px; border-radius:4px; }
       @media (max-width: 720px){
         .whats-new-footer{ padding:28px 0 32px; }
@@ -1479,7 +1514,7 @@
       .legal-footer{
         position:relative;
         border-top:1.5px solid var(--neon);
-        box-shadow:inset 0 1px 0 rgba(62,214,247,.08), 0 0 12px rgba(62,214,247,.12);
+        box-shadow:inset 0 1px 0 rgba(56,184,240,.08), 0 0 12px rgba(56,184,240,.12);
         background-color:#0d0e11;
         background-image:
           repeating-linear-gradient(90deg, rgba(255,255,255,.032) 0, rgba(255,255,255,.032) 1px, transparent 1px, transparent 12px),
@@ -1507,7 +1542,7 @@
       .legal-notice{
         max-width:980px; margin:0 auto 22px;
         border:1px solid var(--neon-dim); border-radius:10px;
-        background:rgba(62,214,247,.06);
+        background:rgba(56,184,240,.06);
         padding:16px 18px;
       }
       .legal-notice h3{
@@ -1518,7 +1553,7 @@
         border:1.5px solid var(--neon); color:var(--neon);
         display:inline-flex; align-items:center; justify-content:center;
         font-family:"IBM Plex Mono", monospace; font-size:.85rem; line-height:1;
-        box-shadow:0 0 8px rgba(62,214,247,.35);
+        box-shadow:0 0 8px rgba(56,184,240,.35);
       }
       .legal-check{ list-style:none; margin:12px 0 0; padding:0; display:grid; gap:8px; }
       .legal-check li{
@@ -1528,16 +1563,16 @@
       .legal-check li::before{
         content:""; position:absolute; left:1px; top:.5em;
         width:7px; height:7px; border:1.5px solid var(--neon); border-radius:50%;
-        background:rgba(62,214,247,.18); box-shadow:0 0 5px rgba(62,214,247,.5);
+        background:rgba(56,184,240,.18); box-shadow:0 0 5px rgba(56,184,240,.5);
       }
       .legal-check li b{ color:var(--body); font-weight:600; }
       .legal-grid{
         max-width:980px; margin:0 auto;
-        display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px;
+        display:grid; grid-template-columns:repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap:16px;
       }
       .legal-col{
         border:1px solid var(--line-soft); border-radius:10px;
-        background:rgba(8,20,38,.68); padding:18px 18px 16px;
+        background:rgba(0,16,48,.68); padding:18px 18px 16px;
       }
       .legal-col h3{
         margin:0 0 4px; font-size:1.08rem; letter-spacing:.1em;
@@ -1556,7 +1591,7 @@
       .legal-col li::before{
         content:""; position:absolute; left:0; top:.55em;
         width:6px; height:6px; border:1.2px solid var(--neon-dim); border-radius:50%;
-        background:rgba(62,214,247,.12);
+        background:rgba(56,184,240,.12);
       }
       .legal-col li b, .legal-col p b{ color:var(--body); font-weight:600; }
       .legal-foot{
@@ -1614,7 +1649,7 @@
       body.view-mobile .tab{
         width:auto; flex:1 1 28%; text-align:center; border:1px solid var(--line-soft);
       }
-      body.view-mobile .tab.on{ box-shadow:inset 0 -2px 0 var(--tab-green), 0 0 12px rgba(57,255,142,.28); }
+      body.view-mobile .tab.on{ box-shadow:inset 0 -2px 0 var(--tab-green), 0 0 12px rgba(112,224,248,.28); }
       body.view-mobile .mock .win-group{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
       body.view-mobile .mock .win-group-lbl{ width:100%; padding:0 2px 2px; }
       body.view-mobile .mock .win-btn{ width:auto; flex:1 1 42%; margin-bottom:0; }
@@ -1640,55 +1675,29 @@
       body.view-mobile .foot-avatar-figure{ display:block; }
       body.view-mobile .foot-avatar-bust{ display:none; }
 
-      body.view-desktop .top-layout{
-        grid-template-columns:clamp(170px, 27vw, 360px) minmax(0, 1fr);
-        gap:clamp(10px, 2vw, 26px);
-        padding-left:clamp(8px, 2vw, 24px); padding-right:clamp(8px, 2vw, 24px);
-      }
-      body.view-desktop .mock-body{
-        grid-template-columns:clamp(118px, 16vw, 208px) minmax(0, 1fr);
-      }
-      body.view-desktop .mock-side{ border-right:1px solid var(--neon-dim); border-bottom:none; }
-      body.view-desktop .mock-side .who{ display:flex; }
-      body.view-desktop .tab-list{ flex-direction:column; flex-wrap:nowrap; }
-      body.view-desktop .tab{ width:100%; flex:none; text-align:left; }
-      body.view-desktop .tab.on{ box-shadow:inset 2px 0 0 var(--tab-green), 0 0 12px rgba(57,255,142,.28); }
-      body.view-desktop .tiles{ grid-template-columns:repeat(4, 1fr); gap:clamp(6px, 1vw, 12px); }
-      body.view-desktop .tile{ padding:10px; }
-      body.view-desktop .tile .v{ font-size:clamp(1rem, 2.2vw, 1.55rem); }
-      body.view-desktop .tile .v.ram-v{ font-size:clamp(.82rem, 1.7vw, 1.3rem); }
-      /* Download in desktop mode too: just the build copy and the
-         download buttons at full width, the old two-column rule
-         squeezed that content into a sliver at the right edge and
-         pushed buttons off it */
-      body.view-desktop .dl-grid{ grid-template-columns:minmax(0, 1fr); gap:clamp(12px, 2vw, 26px); }
-
-      /* Mobile landscape + DESKTOP view, the dashboard window module
-         shrinks down on its own (the logo column keeps its size), so
-         the window's text sits in better proportion to the logo and
-         more of the window fits the short landscape screen at once.
-         Shorter landscape screens shrink it further */
-      @media (orientation: landscape) and (max-height: 560px){
-        body.view-desktop .mock{ zoom:.72; }
-      }
-      @media (orientation: landscape) and (max-height: 430px){
-        body.view-desktop .mock{ zoom:.6; }
+      /* Desktop preference: the two-column dashboard arrangement.
+         It only applies when the screen is actually wide enough for
+         it (901px and up) — below that the responsive breakpoints
+         further down stack everything automatically, whatever the
+         toggle says, so text is never shrunk to fit */
+      @media (min-width: 901px){
+        body.view-desktop .top-layout{
+          grid-template-columns:minmax(260px, 360px) minmax(0, 1fr);
+        }
+        body.view-desktop .mock-body{
+          grid-template-columns:clamp(168px, 20vw, 208px) minmax(0, 1fr);
+        }
+        body.view-desktop .mock-side{ border-right:1px solid var(--neon-dim); border-bottom:none; }
+        body.view-desktop .mock-side .who{ display:flex; }
+        body.view-desktop .tab-list{ flex-direction:column; flex-wrap:nowrap; }
+        body.view-desktop .tab{ width:100%; flex:none; text-align:left; }
+        body.view-desktop .tab.on{ box-shadow:inset 2px 0 0 var(--tab-green), 0 0 12px rgba(112,224,248,.28); }
+        body.view-desktop .tile .v{ font-size:clamp(1rem, 2.2vw, 1.55rem); }
+        body.view-desktop .tile .v.ram-v{ font-size:clamp(.82rem, 1.7vw, 1.3rem); }
+        body.view-desktop .dl-grid{ grid-template-columns:minmax(0, 1fr); }
       }
 
       /* ---------- Smallest mode, Razr cover-screen size ---------- */
-      /* On the smallest screens (the Motorola Razr's small cover
-         screen and any window that narrow) the two-column desktop
-         shrink no longer applies: the layout stacks in one column,
-         the top layout loses all of its side padding, and the header
-         logo fills the screen edge to edge at full viewport width,
-         so the glowing Nova, the NOVA lettering overlapping her and
-         the slogan run the whole width of the little screen instead
-         of sitting shrunk in the left-hand column. The logo's own
-         transparent artwork keeps a margin around her glow, so
-         filling the width never clips her. The buttons below her and the
-         dashboard window keep a small inset so they stay tappable,
-         and the page script does not zoom this layout (see
-         applyViewScale) */
       @media (max-width: 560px){
         .top-layout, body.view-desktop .top-layout, body.view-mobile .top-layout{
           grid-template-columns:minmax(0,1fr); gap:18px;
@@ -1707,13 +1716,211 @@
         .top-main{ width:100%; padding:0 10px; }
         .window-zone{ width:100%; }
       }
+
+      /* ==========================================================
+         RESPONSIVE AUTO-ADJUST — the page fits itself to the screen
+         ----------------------------------------------------------
+         No manual switching and no zoom-shrinking: the layout below
+         is driven entirely by the actual viewport width, so the
+         same page is a wide two-column site on a desktop monitor,
+         a comfortable two-column / stacked mix on a tablet, and a
+         single readable column on a phone — automatically, as the
+         window or device changes size. The DESKTOP / MOBILE toggle
+         remains as a preference for the dashboard arrangement on
+         wide screens only; on narrow screens the breakpoints here
+         always win so nothing is ever squeezed or cut off.
+         Breakpoints: 1100 · 900 · 768 · 560 · 400
+         ========================================================== */
+
+      /* Large desktop and up: breathing room, content capped */
+      @media (min-width: 1600px){
+        .top-layout{ max-width:1440px; }
+      }
+
+      /* Laptop / large tablet landscape */
+      @media (max-width: 1100px){
+        .top-layout{ grid-template-columns:minmax(240px, 300px) minmax(0,1fr); }
+        .version-indicator{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+      }
+
+      /* Tablet portrait and below: stack logo over dashboard.
+         This applies in BOTH toggle modes — the screen decides. */
+      @media (max-width: 900px){
+        .top-layout, body.view-desktop .top-layout, body.view-mobile .top-layout{
+          grid-template-columns:minmax(0,1fr); gap:22px; max-width:none;
+          padding-top:0; padding-left:0; padding-right:0;
+        }
+        /* The logo FILLS the screen on small screens: the hero column
+           runs edge to edge with no side padding and no width cap, so
+           the square logo plate spans the full width of the screen
+           (and, being square, a full screenful of height too) instead
+           of sitting boxed in the middle at 440px with dark margins
+           down both sides. Its side borders and corner radius drop
+           away so the artwork itself reaches both edges; the neon
+           top and bottom borders and the breathing glow stay. The
+           pop-up buttons and the view toggle below it keep a 14px
+           inset, and the dashboard below keeps its own side padding
+           through .top-main, so only the logo goes full-bleed */
+        .hero, body.view-desktop .hero, body.view-mobile .hero{
+          width:100%; max-width:none; margin:0; padding:0;
+        }
+        .hero-center{ width:100%; }
+        .figure-link{ width:100%; }
+        .hero-logo-stack, body.view-desktop .hero-logo-stack, body.view-mobile .hero-logo-stack{
+          width:100%; max-width:none; margin:0;
+        }
+        .hero-logo-anim{ border-radius:0; border-left:none; border-right:none; }
+        .hero-actions, .view-mode{ max-width:none; width:auto; margin-left:14px; margin-right:14px; }
+        .hero-actions{ margin-top:20px; }
+        .view-mode{ margin-top:18px; }
+        .window-zone, .top-main{ width:100%; min-width:0; }
+        .top-main{ padding:0 14px; }
+        .hero-in{ position:static; transform:none; width:auto; }
+        .hero-figure{ height:auto; max-height:300px; width:auto; max-width:100%; }
+      }
+
+      /* Small tablet / large phone: dashboard sidebar becomes a
+         horizontal tab bar, tiles drop to two-up, actions wrap full */
+      @media (max-width: 768px){
+        .mock-body, body.view-desktop .mock-body, body.view-mobile .mock-body{
+          grid-template-columns:minmax(0,1fr);
+        }
+        .mock-side, body.view-desktop .mock-side{
+          border-right:none; border-bottom:1px solid var(--neon-dim); padding:12px;
+        }
+        .mock-side .who{ display:none; }
+        .tab-list, body.view-desktop .tab-list{
+          flex-direction:row; flex-wrap:wrap; gap:6px;
+        }
+        .tab, body.view-desktop .tab{
+          width:auto; flex:1 1 30%; text-align:center; border:1px solid var(--line-soft);
+          min-height:44px; display:flex; align-items:center; justify-content:center;
+        }
+        .tab.on, body.view-desktop .tab.on{
+          box-shadow:inset 0 -2px 0 var(--tab-green), 0 0 12px rgba(112,224,248,.28);
+          border-color:var(--tab-green-dim);
+        }
+        .win-group{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+        .win-group-lbl{ width:100%; padding:0 2px 2px; }
+        .win-btn{ width:auto; flex:1 1 42%; margin-bottom:0; min-height:44px; }
+        .tiles{ grid-template-columns:repeat(auto-fit, minmax(min(140px, 100%), 1fr)); }
+        .panel-actions .btn{ flex:1 1 200px; }
+        .dl-actions .btn, .pdf-actions .btn, .github-actions .btn{ flex:1 1 100%; }
+        .dl-box .btn{ flex:1 1 160px; }
+        .overlay{ padding:10px; align-items:flex-start; }
+        .overlay-window{ max-height:92dvh; }
+        .overlay-body{ padding:18px 16px; }
+        .acc-body{ padding-left:14px; }
+        .steps li{ padding-left:48px; }
+        .cmd{ display:flex; width:100%; }
+        .cmd code{ flex:1; min-width:0; }
+        .social-footer{ padding:56px 0 30px; }
+        .social-link{ width:56px; }
+        .whats-new-blurb{ border-radius:14px; width:auto; }
+      }
+
+      /* Phones: single column everywhere, full-width buttons,
+         footer cloud reflows instead of crowding */
+      @media (max-width: 560px){
+        .panel-actions{ flex-direction:column; }
+        .panel-actions .btn{ width:100%; flex:none; }
+        .mock-bar .addr{ max-width:none; }
+        .mock-rows .row{ flex-direction:column; align-items:flex-start; }
+        .mock-rows .row .pill{ align-self:flex-start; }
+        .log-item{ margin-left:26px; padding:12px 13px 13px; }
+        .log-item::before{ left:-24px; }
+        .log-list::before{ left:6px; }
+        .version-indicator{ grid-template-columns:minmax(0,1fr); }
+        .version-indicator-body{ padding:16px; align-items:stretch; }
+        .version-indicator-body .btn{ width:100%; }
+        .albiar-callout{ padding:26px 0 20px; }
+        .albiar-callout .albiar-name{ font-size:1.55rem; }
+        /* Footer cloud on a phone: Nova's plate stays centred with
+           the wires behind her, and the tech chips leave their
+           absolute scatter and reflow into a tidy wrapped row under
+           her — every chip stays visible and tappable, none overlap
+           her or each other, at any phone width */
+        .foot-cloud{ min-height:0; max-width:100%; display:flex; flex-direction:column; align-items:center; }
+        .foot-cloud::before{ inset:-20px -10px; }
+        .foot-wires{ display:none; }
+        .foot-center{
+          position:relative; left:auto; top:auto; transform:none;
+          width:min(220px, 64vw); max-width:220px; margin:6px auto 18px; order:0;
+        }
+        .tech-chip{
+          position:relative !important; left:auto !important; right:auto !important;
+          top:auto !important; transform:none !important;
+        }
+        .foot-cloud .tech-chip{ margin:4px; }
+        /* Chips are direct flex children via their markup order;
+           wrap them visually by letting the cloud flow wrap */
+        .foot-cloud{ flex-wrap:wrap; flex-direction:row; justify-content:center; align-content:flex-start; }
+        .foot-center{ flex:0 0 100%; display:flex; justify-content:center; }
+        .foot-avatar-figure{ width:min(220px, 64vw); }
+        .tech-tooltip{
+          position:relative; left:auto; top:auto; transform:none;
+          width:100%; max-width:100%; margin:14px 4px 4px; flex:0 0 calc(100% - 8px); order:99;
+        }
+        .foot-hint{ padding:0 10px; }
+        footer{ padding:34px 0 40px; }
+        .discord-card{ padding:20px 16px; }
+        .legal-head h2{ font-size:1.4rem; }
+        .legal-notice, .legal-col{ padding:15px 14px; }
+        .to-top{ right:12px; }
+        .toast{ width:calc(100% - 28px); text-align:center; }
+      }
+
+      /* Very small phones / cover screens */
+      @media (max-width: 400px){
+        .tab{ flex:1 1 44%; }
+        .win-btn{ flex:1 1 100%; }
+        .tiles{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+        .tile .v{ font-size:1.25rem; }
+        .tile .v.ram-v{ font-size:1rem; flex-wrap:wrap; }
+        .plugin-name{ font-size:.86rem; padding:6px 11px; }
+        .social-row{ gap:8px; }
+        .social-link{ width:50px; }
+        .social-icon{ width:46px; height:46px; }
+        .btn{ padding:10px 14px; font-size:1rem; }
+        .overlay-title{ font-size:.88rem; }
+      }
+
+      /* Short landscape (phones on their side): keep the header
+         compact so the dashboard is reachable without long scroll.
+         The min-aspect-ratio guard matters: this exception is only
+         for screens CLEARLY wider than tall (a phone on its side is
+         roughly twice as wide as tall). A near-square small screen,
+         like a foldable's cover display (552×487 CSS px, barely
+         wider than tall once the app chrome takes the top), also
+         reports as short landscape, and there the cap was wrongly
+         boxing the logo in the middle at half width while the same
+         page filled a normal phone screen edge to edge. Below a
+         3:2 ratio the exception stays off, so those screens get
+         the full-bleed logo from the max-width:900px block like
+         every other small screen */
+      @media (orientation: landscape) and (max-height: 500px) and (max-width: 900px) and (min-aspect-ratio: 3/2){
+        /* Short landscape stays the one exception to the full-bleed
+           logo: the screen is wide but very short, so the hero stays
+           capped and centred and the dashboard stays within reach */
+        .hero, body.view-desktop .hero, body.view-mobile .hero{ max-width:300px; margin:0 auto; }
+        .hero-logo-stack, body.view-desktop .hero-logo-stack, body.view-mobile .hero-logo-stack{ max-width:300px; margin:0 auto; }
+        .hero-logo-anim{ border-radius:12px; border-left:1.5px solid var(--neon); border-right:1.5px solid var(--neon); }
+        .top-layout{ gap:14px; padding-bottom:28px; }
+      }
+
+      /* Container safety at every width */
+      .mock, .overlay-window, .discord-card, .whats-new, .legal-notice, .legal-col,
+      .version-indicator, .dl-box, .github-box, .acc-item, .log-item, .tile{
+        min-width:0; max-width:100%;
+      }
+      .hosted-line .hosted-url, .github-url, .cmd code{ overflow-wrap:anywhere; }
     </style>
   </head>
   <body class="view-desktop">
     <div class="top-layout" id="topLayout">
     <header class="hero" id="top">
         <div class="hero-center">
-          <div class="figure-link"><span class="hero-logo-stack" role="img" aria-label="Nova, the AI-upscaled glowing cyan wireframe figure with long flowing hair and glowing node points across her frame, NOVA in wireframe letters right underneath her, and the slogan Node Oriented Virtual Assistant below the name"><img class="hero-logo-char" src="assets/nova-avatar-ai-black.webp" width="1728" height="1264" alt="" /><img class="hero-logo-name" src="assets/nova-logo-name.png" width="1080" height="303" alt="" /></span></div>
+          <div class="figure-link"><span class="hero-logo-stack" role="img" aria-label="Nova, the glowing cyan wireframe logo, animated: her hair moves subtly and the NOVA name pulses brighter blue, with the slogan Neural Operation Virtual Assistant below the name"><img class="hero-logo-anim" src="assets/nova-logo-animated.gif" width="480" height="480" alt="" /></span></div>
           <h1 class="sr-only">Nova</h1>
         </div>
         <nav class="hero-actions" aria-label="Pop-up windows">
@@ -2110,8 +2317,8 @@
               <div class="tab-panel" id="panel-albiar" role="tabpanel" aria-labelledby="tab-albiar" hidden>
                 <div class="albiar-callout">
                   <svg viewBox="0 0 64 56" role="img" aria-label="Albiar logo">
-                    <polygon points="24,4 40,4 58,30 58,44 32,21 6,44 6,30" fill="#1496ba" />
-                    <polygon points="32,33 41,49 23,49" fill="#e9f3fb" />
+                    <polygon points="24,4 40,4 58,30 58,44 32,21 6,44 6,30" fill="#1080e8" />
+                    <polygon points="32,33 41,49 23,49" fill="#eafcff" />
                   </svg>
                   <div class="wordmark albiar-name">ALBIAR</div>
                   <p>Nova Bot is built by Albiar.</p>
@@ -2453,6 +2660,16 @@
     <footer>
       <div class="wrap">
         <div class="foot-cloud" aria-label="Nova, powered by Node.js, JavaScript, Python, Discord.js, Termux, Android, Pillow, FFmpeg, yt-dlp, eSpeak NG, JSON, GitHub and the Discord gateway, plus Credits">
+          <!-- Nova, the main footer's avatar: a smaller still plate
+               in the middle of the cloud, centred where the wire
+               lines meet, behind the wire lines, node dots and chips
+               that run over her. She is the still logo artwork, the
+               circular ring, the shield, the NOVA name and the slogan
+               from the logo avatar GIF included, and she does not
+               move. Tapping her pins the hint below the cloud -->
+          <a class="foot-center" href="#top" aria-label="Nova, tap to pin the hint">
+            <img class="foot-avatar-figure" src="assets/nova-logo-still.webp" width="480" height="480" alt="Nova, the cyan wireframe figure inside the circular HUD ring with the shield outline behind her, the NOVA name in wireframe letters beneath her and the slogan Neural Operation Virtual Assistant under the name, a still image centred in the footer behind the wire lines and glowing node points that run over her" />
+          </a>
           <svg class="foot-wires" viewBox="0 0 980 500" preserveAspectRatio="none" aria-hidden="true" focusable="false">
             <polyline points="95,45 280,120 490,235" />
             <polyline points="885,65 700,130 490,235" />
@@ -2498,9 +2715,6 @@
             <circle class="dim" cx="915" cy="462" r="2.4" />
             <circle cx="490" cy="235" r="4.5" />
           </svg>
-          <a class="foot-center" href="#top" aria-label="Nova, tap to pin her glow and the hint">
-            <img class="foot-avatar-figure" src="assets/nova-avatar-ai-black.webp" width="1728" height="1264" alt="Nova, the AI-upscaled cyan wireframe figure on her own, head to thighs with long flowing hair and glowing node points across her frame, her solid black ground blended away so the footer's mesh grid shows through around her, with no circle, no shield and no name around her" />
-          </a>
           <button type="button" class="tech-chip" aria-expanded="false" aria-controls="techTooltip" data-name="Node.js" data-desc="The runtime that runs Nova Bot’s code. It lets JavaScript work as a full program on the phone, not just inside a web browser." style="left:3%; top:6%;"><span class="tech-ico ico-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.5 21 7.5v9L12 21.5 3 16.5v-9z"/><path d="M12 21.5v-9M3 7.5l9 5 9-5"/></svg></span>Node.js</button>
           <button type="button" class="tech-chip" aria-expanded="false" aria-controls="techTooltip" data-name="JavaScript" data-desc="The main language Nova Bot is written in, her commands, her dashboard and her Discord handling are all JavaScript." style="right:4%; top:10%;"><span class="tech-ico ico-js">JS</span>JavaScript</button>
           <button type="button" class="tech-chip" aria-expanded="false" aria-controls="techTooltip" data-name="GitHub" data-desc="Where Nova Bot’s code and plugins live. The plugin marketplace imports new features straight from a GitHub repo you set." style="left:27%; top:1%;"><span class="tech-ico ico-github"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 8.6v6.8M18 10.6c0 4.5-5.4 4.9-9.4 5.6"/></svg></span>GitHub</button>
@@ -2973,14 +3187,12 @@
 
         /* Footer hint, "Tap any of the chips around Nova…" stays hidden
            by default. Hovering (or keyboard-focusing) the footer avatar
-           reveals it through the footer's :has() rules in the stylesheet,
-           and her breathing glow runs. A click / tap on her ONLY pins /
-           unpins her glow (the .glow-on class on the link, exactly the
-           header logo's pin) and the hint (the .hint-on class on the
-           footer, kept in sync with the glow): it must
-           never scroll the page, the anchor's default jump is
-           prevented and no scroll is run, so hovering or tapping Nova
-           just glows, exactly like the Nova in the header logo.
+           reveals it through the footer's :has() rules in the stylesheet.
+           A click / tap on her ONLY pins / unpins the hint (the
+           .hint-on class on the footer, with the .glow-on class on the
+           link kept in sync): the footer Nova herself is a still plate
+           and never moves, and the tap must never scroll the page, the
+           anchor's default jump is prevented and no scroll is run.
            (Getting back to the top is the wireframe scroll-to-top
            button's job, in the bottom-right corner) */
         var footAvatarLink = document.querySelector('.foot-center');
@@ -3028,29 +3240,19 @@
         }
 
         /* View mode toggle, DESKTOP / MOBILE, below the pop-up window
-           buttons. DESKTOP is the default and is automatic: the desktop
-           layout is kept on any screen, and on a screen narrower than
-           the desktop design width the whole area above the main
-           footer is shrunk (zoom) so it still fits the screen with
-           everything on it. MOBILE forces the stacked mobile layout
-           at any screen width. The choice lives only in this session */
+           buttons — now a preference, not a requirement. The page is
+           responsive by default: CSS breakpoints fit the layout to
+           the actual screen automatically (stacking on phones,
+           two columns on wide screens) with no zoom-shrinking, so
+           text stays full-size and readable at every width. The
+           toggle only biases the dashboard arrangement on wide
+           screens; on narrow screens the breakpoints always win.
+           On first load the starting mode follows the screen: a
+           phone-width screen starts in Mobile, anything wider in
+           Desktop. The choice lives only in this session */
         var viewBtns = Array.prototype.slice.call(document.querySelectorAll('.view-btn'));
-        var topLayout = document.getElementById('topLayout');
-        var DESKTOP_DESIGN_WIDTH = 780;
-        var viewMode = 'desktop';
-        function applyViewScale() {
-          if (!topLayout) return;
-          /* Smallest mode (560px and under, Razr cover-screen size)
-             stacks in one column with the header filling the screen,
-             so it is never zoom-shrunk */
-          if (viewMode === 'desktop' && window.innerWidth < DESKTOP_DESIGN_WIDTH && window.innerWidth > 560) {
-            topLayout.style.zoom = (window.innerWidth / DESKTOP_DESIGN_WIDTH).toFixed(3);
-          } else {
-            topLayout.style.zoom = '';
-          }
-        }
-        function setViewMode(mode) {
-          viewMode = mode === 'mobile' ? 'mobile' : 'desktop';
+        var viewMode = window.innerWidth <= 900 ? 'mobile' : 'desktop';
+        function applyViewMode(announce) {
           document.body.classList.toggle('view-mobile', viewMode === 'mobile');
           document.body.classList.toggle('view-desktop', viewMode === 'desktop');
           viewBtns.forEach(function (b) {
@@ -3058,14 +3260,18 @@
             b.classList.toggle('on', on);
             b.setAttribute('aria-pressed', on ? 'true' : 'false');
           });
-          applyViewScale();
-          showToast(viewMode === 'desktop' ? 'Desktop layout, auto-fit on' : 'Mobile layout on');
+          if (announce) {
+            showToast(viewMode === 'desktop' ? 'Desktop layout on' : 'Mobile layout on');
+          }
+        }
+        function setViewMode(mode) {
+          viewMode = mode === 'mobile' ? 'mobile' : 'desktop';
+          applyViewMode(true);
         }
         viewBtns.forEach(function (b) {
           b.addEventListener('click', function () { setViewMode(b.getAttribute('data-view')); });
         });
-        window.addEventListener('resize', applyViewScale);
-        applyViewScale();
+        applyViewMode(false);
 
       })();
     </script>
